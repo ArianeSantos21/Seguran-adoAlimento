@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Auditoria - Fornecedor Externo/Campo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary: #879ACF;
+            --secondary: #0E334C;
+            --white: #FFFFFF;
+            --accent: #FA3268;
+            --success: #8CD000;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: var(--secondary);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+        }
+        
+        .section-title {
+            background-color: var(--primary);
+            color: var(--white);
+            border-left: 5px solid var(--secondary);
+        }
+        
+        .help-icon {
+            background-color: #e2e8f0;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .help-icon:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-top: 5px solid var(--accent);
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .close-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 16px;
+        }
+        
+        .close-btn:hover {
+            background-color: #e02050;
+        }
+        
+        .item-row:nth-child(odd) {
+            background-color: rgba(135, 154, 207, 0.1);
+        }
+        
+        .item-row:hover {
+            background-color: rgba(135, 154, 207, 0.2);
+        }
+        
+        .divider {
+            border-color: var(--primary);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <header class="header py-6 px-4 shadow-lg">
+        <div class="container mx-auto">
+            <h1 class="text-3xl font-bold text-center">RELATÓRIO DE AUDITORIA</h1>
+            <p class="text-xl text-center mt-2">FORNECEDOR EXTERNO/CAMPO</p>
+            <div class="text-center mt-4">
+                <button type="button" onclick="downloadExcel()" class="bg-white text-secondary px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors shadow-md">
+                    📊 Baixar Planilha Excel
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 my-6 bg-white rounded-lg shadow-md">
+        <!-- Seção 1 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">1. RECEBIMENTO / ÁREA DE ACESSO</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.1 Dimensionamento da edificação e das instalações compatíveis com a operação</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.2 Estrutura compatível com a operação sem risco</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.3 Adequação das condições de transporte: conservação e limpeza do veículo; uniformização do entregador, verificação da temperatura e preenchimento em planilha</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-3')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.4 Eliminação de caixas e embalagens dos fornecedores (padaria, hortifrutis e laticínios)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-4')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.5 Organização geral (apoio para mercadorias, objetos em desuso)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-5')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">1.6 Higienização geral do local</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-1-6')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 2 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">2. ARMAZENAMENTO</h2>
+            <h3 class="bg-gray-100 p-2 font-semibold">Procedimentos de Armazenamento a Seco</h3>
+            <div class="border border-gray-200 overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.1 Separação por categorias dos produtos, produtos químicos separados de alimentos e descartáveis</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.2 Atendimento aos critérios de espaçamento, apoio para mercadorias, PVPS</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.3 Ausência de produtos vencidos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-3')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.4 Identificação dos produtos armazenados abertos ou fora da embalagem original</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-4')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.5 Organização geral e Departamentalização</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-5')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.6 Higienização geral da área</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-6')">?</button>
+                </div>
+            </div>
+
+            <h3 class="bg-gray-100 p-2 font-semibold mt-4">Procedimentos de Armazenamento Refrigerado</h3>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.7 Equipamentos em bom estado de conservação</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-7')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.8 Identificação dos produtos armazenados (preenchimento adequado de etiquetas)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-8')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.9 Controle de rotatividade PVPS e ausência de produtos vencidos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-9')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.10 Alimentos devidamente protegidos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-10')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.11 Temperatura adequada dos equipamentos de acordo com os produtos armazenados e registro em planilha</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-11')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.12 Organização geral e Departamentalização (caixas de papelão protegidas)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-12')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.13 Higienização dos equipamentos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-13')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">2.14 Higienização ambiental</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-2-14')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 3 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">3. ÁREA DE PRODUÇÃO</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.1 Fluxo de produção adequado evitando o cruzamento de atividades, acidentes de trabalho e contaminação</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.2 Ausência de contaminação cruzada e manipulação higiênica</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.3 Ausência de alimentos expostos a temperatura ambiente: preparados por mais de 01 hora, pré-preparados há mais de 30 minutos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-3')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.4 Uso adequado de luvas (quando aplicável)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-4')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.5 Verificação do óleo de fritura (presença de espuma, ponto de fumaça, resíduos de alimentos e temperatura)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-5')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.6 Monitoramento da temperatura de cocção atingindo no mínimo 74 ºC e registro em planilha</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-6')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.7 Descongelamento sob refrigeração com temperatura inferior a 5 ºC e monitoramento do procedimento</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-7')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.8 Higienização de hortifrutis</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-8')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.9 Higienização ambiental</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-9')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.10 Higienização de utensílios</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-10')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.11 Higienização dos equipamentos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-11')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">3.12 Organização em geral</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-3-12')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 4 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">4. ÁREA DE HIGIENIZAÇÃO DE UTENSÍLIOS</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">4.1 Higienização e armazenamento dos utensílios da forma adequada</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-4-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">4.2 Utilização de produtos de higienização de origem institucional com registro no órgão competente</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-4-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">4.3 Organização geral e limpeza</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-4-3')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 5 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">5. HIGIENIZAÇÃO</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">5.1 Adequação na desinfecção dos utensílios e equipamentos (utilização de borrifadores)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-5-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">5.2 Armazenamento dos utensílios de limpeza (vassouras, rodos) em local apropriado e conservação</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-5-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">5.3 Utilização e estado de conservação dos panos descartáveis e de higiene ambiental</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-5-3')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 6 -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">6. DISTRIBUIÇÃO</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.1 Temperatura adequada dos equipamentos de distribuição</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.2 Temperatura adequada de alimentos frios e quentes</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.3 Monitoramento da temperatura dos alimentos durante a distribuição e registro em planilhas</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-3')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.4 Procedimento adequado de coleta, identificação e armazenamento das amostras</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-4')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.5 Higienização ambiental</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-5')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.6 Higienização dos utensílios</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-6')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.7 Higienização dos equipamentos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-7')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.8 Transporte dos alimentos: condições de higiene e controle da periodicidade, evitando contaminação cruzada</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-8')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">6.9 Organização geral e reabastecimento adequado</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-6-9')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 7 - NOVA -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">7. PESSOAL</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">7.1 Uniformes e EPI's: se possui e em bom estado de conservação e utilização adequada</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-7-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">7.2 Hábitos higiênicos adequados em geral, visitantes e estado de saúde do colaborador</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-7-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">7.3 Capacitação (treinamento) dos colaboradores</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-7-3')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 8 - NOVA -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">8. HIGIENIZAÇÃO DAS MÃOS</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">8.1 Pia exclusiva ou procedimento alternativo no fluxo da produção</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-8-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">8.2 Instalações sanitárias com lavatórios e produtos para higiene pessoal (papel higiênico, sabonete inodoro, coletores com tampa, toalhas de papel etc.)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-8-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">8.3 Método e frequência de lavagem das mãos</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-8-3')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 9 - NOVA -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">9. CONTROLE DE POTABILIDADE DA ÁGUA</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">9.1 Reservatório de água: limpeza semestral (certificado)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-9-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">9.2 Potabilidade da água atestada semestralmente (laudo)</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-9-2')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 10 - NOVA -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">10. CONTROLE DE PRAGAS</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">10.1 Certificado de controle de pragas realizado por empresa especializada, inspeções periódicas, armadilhas, ausência de pragas</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-10-1')">?</button>
+                </div>
+            </div>
+        </div>
+
+        <hr class="divider my-8">
+
+        <!-- Seção 11 - NOVA -->
+        <div class="mb-8">
+            <h2 class="section-title text-xl font-bold p-3 rounded-t-lg">11. DOCUMENTAÇÃO</h2>
+            <div class="border border-gray-200 rounded-b-lg overflow-hidden">
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">11.1 Manual de Boas Práticas e POPs</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-11-1')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">11.2 Termômetros aferidos conforme o fabricante</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-11-2')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">11.3 Alvará ou licença de funcionamento</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-11-3')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">11.4 Manutenção periódica no sistema de exaustão</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-11-4')">?</button>
+                </div>
+                <div class="item-row p-3 flex items-center">
+                    <span class="flex-grow">11.5 Responsável técnico</span>
+                    <button type="button" class="help-icon ml-2" onclick="toggleModal('modal-11-5')">?</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modais de explicação -->
+    <!-- Seção 1 -->
+    <div id="modal-1-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Dimensionamento da edificação e das instalações</h3>
+            <p class="mb-4">Verifique se o tamanho do local é adequado para a operação realizada. O espaço deve:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Ter área suficiente para todos os equipamentos necessários</li>
+                <li>Permitir a movimentação segura dos funcionários</li>
+                <li>Comportar o volume de produtos sem sobrecarregar o espaço</li>
+                <li>Ter pé-direito adequado (altura do teto)</li>
+            </ul>
+            <p class="mb-4">Exemplo: Um local com espaço insuficiente onde caixas precisam ser empilhadas até o teto representa risco e não atende este item.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-1')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-1-2" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Estrutura compatível com a operação sem risco</h3>
+            <p class="mb-4">Avalie se a estrutura física do local é segura e adequada:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Paredes e tetos sem rachaduras, infiltrações ou mofo</li>
+                <li>Pisos antiderrapantes e sem buracos</li>
+                <li>Instalações elétricas protegidas e seguras</li>
+                <li>Ausência de riscos estruturais como vigas expostas ou suportes danificados</li>
+            </ul>
+            <p class="mb-4">Exemplo: Fios elétricos expostos, pisos quebrados ou teto com infiltrações representam riscos e não atendem este item.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-2')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-1-3" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Adequação das condições de transporte</h3>
+            <p class="mb-4">Verifique as condições de transporte dos alimentos:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Veículo limpo e em bom estado de conservação</li>
+                <li>Entregador uniformizado e com boas práticas de higiene</li>
+                <li>Controle de temperatura durante o transporte</li>
+                <li>Registro das temperaturas em planilhas</li>
+                <li>Separação adequada entre diferentes tipos de alimentos</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se alimentos refrigerados chegam em temperatura inadequada ou se o veículo apresenta sujidades, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-3')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-1-4" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Eliminação de caixas e embalagens dos fornecedores</h3>
+            <p class="mb-4">Verifique se as embalagens externas são removidas antes de entrar na área de produção:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Caixas de papelão não entram na área de produção</li>
+                <li>Embalagens secundárias são removidas em área específica</li>
+                <li>Transferência para recipientes higienizados do estabelecimento</li>
+                <li>Descarte adequado das embalagens removidas</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se caixas de papelão de hortifrutis são levadas diretamente para dentro da cozinha, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-4')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-1-5" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Organização geral</h3>
+            <p class="mb-4">Avalie a organização da área de recebimento:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Presença de estrados ou paletes para apoio de mercadorias</li>
+                <li>Ausência de objetos em desuso ou estranhos à atividade</li>
+                <li>Fluxo organizado de entrada e saída de mercadorias</li>
+                <li>Área livre de acúmulo de materiais</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se mercadorias são colocadas diretamente no chão ou se há equipamentos quebrados armazenados na área, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-5')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-1-6" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Higienização geral do local</h3>
+            <p class="mb-4">Verifique as condições de limpeza da área de recebimento:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Pisos, paredes e tetos limpos e sem acúmulo de sujeira</li>
+                <li>Ausência de resíduos de alimentos</li>
+                <li>Lixeiras limpas e com sacos plásticos</li>
+                <li>Ralos limpos e sem odores</li>
+                <li>Registro das operações de limpeza</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se há resíduos acumulados nos cantos ou se o piso apresenta sujidades visíveis, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-1-6')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modais da Seção 7 - NOVOS -->
+    <div id="modal-7-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Uniformes e EPI's</h3>
+            <p class="mb-4">Verifique se os funcionários estão usando corretamente os uniformes e equipamentos de proteção:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Uniformes completos (calça, camisa/jaleco, touca, sapato fechado)</li>
+                <li>Uniformes limpos e em bom estado (sem rasgos ou manchas)</li>
+                <li>EPIs específicos para cada função (luvas térmicas para fornos, botas para áreas molhadas)</li>
+                <li>Uso correto de máscaras quando necessário</li>
+                <li>Ausência de adornos (anéis, pulseiras, relógios, brincos grandes)</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se um funcionário está com uniforme sujo ou rasgado, ou se está usando anéis durante a manipulação de alimentos, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-7-1')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-7-2" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Hábitos higiênicos e estado de saúde</h3>
+            <p class="mb-4">Observe os hábitos dos funcionários e visitantes:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Lavagem frequente das mãos (especialmente após usar o banheiro, tocar em dinheiro, etc.)</li>
+                <li>Unhas curtas, limpas e sem esmalte</li>
+                <li>Cabelos totalmente cobertos pela touca</li>
+                <li>Ausência de comportamentos inadequados (falar sobre alimentos, tossir, espirrar)</li>
+                <li>Visitantes usando proteção adequada (toucas, jalecos descartáveis)</li>
+                <li>Funcionários aparentemente saudáveis (sem sintomas visíveis de doenças)</li>
+                <li>Existência de atestados de saúde ocupacional atualizados</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se um funcionário está manipulando alimentos com unhas compridas e pintadas ou se há alguém com sintomas visíveis de gripe trabalhando, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-7-2')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-7-3" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Capacitação dos colaboradores</h3>
+            <p class="mb-4">Verifique se os funcionários recebem treinamentos adequados:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Registros de treinamentos realizados (certificados, listas de presença)</li>
+                <li>Treinamento inicial para novos funcionários</li>
+                <li>Treinamentos periódicos sobre boas práticas (pelo menos anual)</li>
+                <li>Conhecimento prático demonstrado pelos funcionários durante suas atividades</li>
+                <li>Capacidade de responder perguntas básicas sobre higiene e segurança alimentar</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se ao perguntar a um funcionário sobre a temperatura segura para manter alimentos quentes e ele não souber responder, ou se não houver registros de treinamentos nos últimos 12 meses, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-7-3')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modais da Seção 8 - NOVOS -->
+    <div id="modal-8-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Pia exclusiva para lavagem das mãos</h3>
+            <p class="mb-4">Verifique se existe pia específica para lavagem das mãos na área de produção:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Pia exclusiva para lavagem das mãos (separada das pias de alimentos e utensílios)</li>
+                <li>Localização estratégica no fluxo de produção (fácil acesso)</li>
+                <li>Torneira sem acionamento manual (pedal, sensor ou cotovelo)</li>
+                <li>Se não houver pia exclusiva, verificar se existe procedimento alternativo eficaz</li>
+                <li>Quantidade suficiente de pias conforme o número de funcionários</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se a única pia disponível é usada tanto para lavar alimentos quanto para lavar as mãos, ou se a pia para mãos está muito distante da área de manipulação, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-8-1')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-8-2" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Instalações sanitárias adequadas</h3>
+            <p class="mb-4">Verifique se os banheiros e lavatórios estão adequadamente equipados:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Papel higiênico disponível em todos os sanitários</li>
+                <li>Sabonete líquido inodoro (sem perfume) nos lavatórios</li>
+                <li>Produto antisséptico para as mãos (álcool 70%)</li>
+                <li>Toalhas de papel descartáveis ou secadores de ar</li>
+                <li>Lixeiras com tampa e acionamento por pedal</li>
+                <li>Cartazes com orientações sobre lavagem correta das mãos</li>
+                <li>Instalações limpas e em bom estado de conservação</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se o sabonete é perfumado (pode transferir odor aos alimentos) ou se não há toalhas de papel disponíveis, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-8-2')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-8-3" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Método e frequência de lavagem das mãos</h3>
+            <p class="mb-4">Observe se os funcionários lavam as mãos corretamente e nos momentos adequados:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Técnica correta (molhar, ensaboar, esfregar por 20-30 segundos, enxaguar, secar)</li>
+                <li>Lavagem até a altura dos punhos, incluindo entre os dedos e unhas</li>
+                <li>Frequência adequada: ao chegar ao trabalho, após usar o banheiro, após tocar em dinheiro/lixo, antes e depois de manipular alimentos crus, etc.</li>
+                <li>Uso de antisséptico (álcool 70%) após a lavagem quando necessário</li>
+                <li>Conhecimento dos funcionários sobre quando e como lavar as mãos</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se um funcionário apenas passa água rapidamente nas mãos ou se não lava as mãos ao trocar de atividade (ex: manipular carnes e depois vegetais), este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-8-3')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modais da Seção 9 - NOVOS -->
+    <div id="modal-9-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Limpeza do reservatório de água</h3>
+            <p class="mb-4">Verifique se a caixa d'água é limpa regularmente:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Certificado de limpeza emitido por empresa especializada</li>
+                <li>Frequência semestral (a cada 6 meses)</li>
+                <li>Certificado dentro da validade</li>
+                <li>Registro com data da última limpeza e previsão da próxima</li>
+                <li>Empresa executora com licença sanitária</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se o último certificado de limpeza da caixa d'água tem mais de 6 meses ou se não há documentação comprovando a limpeza, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-9-1')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-9-2" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Potabilidade da água</h3>
+            <p class="mb-4">Verifique se a qualidade da água é testada regularmente:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Laudo de análise microbiológica e físico-química da água</li>
+                <li>Frequência semestral (a cada 6 meses)</li>
+                <li>Laudo dentro da validade</li>
+                <li>Resultados dentro dos padrões de potabilidade</li>
+                <li>Laboratório credenciado que realizou as análises</li>
+                <li>Ações corretivas registradas em caso de resultados insatisfatórios</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se o último laudo de potabilidade tem mais de 6 meses ou se os resultados indicam contaminação sem registro de ações corretivas, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-9-2')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modal da Seção 10 - NOVO -->
+    <div id="modal-10-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Controle de pragas</h3>
+            <p class="mb-4">Verifique se há controle efetivo de pragas no estabelecimento:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Certificado de desinsetização e desratização emitido por empresa especializada</li>
+                <li>Certificado dentro da validade (geralmente trimestral ou semestral)</li>
+                <li>Empresa executora com licença sanitária e responsável técnico</li>
+                <li>Mapa de iscas e armadilhas instaladas no estabelecimento</li>
+                <li>Relatórios de monitoramento periódico</li>
+                <li>Ausência de evidências de pragas (fezes, pegadas, roeduras, insetos vivos ou mortos)</li>
+                <li>Medidas preventivas (telas em janelas, ralos sifonados, portas ajustadas)</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se há evidências de baratas na cozinha ou se o certificado de controle de pragas está vencido, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-10-1')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Modais da Seção 11 - NOVOS -->
+    <div id="modal-11-1" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Manual de Boas Práticas e POPs</h3>
+            <p class="mb-4">Verifique se o estabelecimento possui documentação adequada:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Manual de Boas Práticas físico e atualizado</li>
+                <li>Procedimentos Operacionais Padronizados (POPs) para todas as atividades críticas</li>
+                <li>POPs obrigatórios: higienização de instalações e equipamentos, controle de potabilidade da água, higiene e saúde dos manipuladores, manejo de resíduos, controle de pragas</li>
+                <li>Documentos acessíveis aos funcionários</li>
+                <li>Documentos condizentes com a realidade do estabelecimento</li>
+                <li>Assinatura do responsável técnico nos documentos</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se o Manual de Boas Práticas está desatualizado (não reflete as condições atuais do estabelecimento) ou se faltam POPs obrigatórios, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-11-1')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-11-2" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Termômetros aferidos</h3>
+            <p class="mb-4">Verifique se os termômetros são calibrados regularmente:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Certificados de calibração dos termômetros</li>
+                <li>Frequência de calibração conforme recomendação do fabricante</li>
+                <li>Registro de verificação interna periódica (ponto de gelo e água fervente)</li>
+                <li>Termômetros em bom estado de conservação e funcionamento</li>
+                <li>Termômetros com precisão adequada (±1°C)</li>
+                <li>Funcionários treinados para uso correto dos termômetros</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se os termômetros não possuem certificado de calibração ou se apresentam variações significativas nas medições, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-11-2')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-11-3" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Alvará ou licença de funcionamento</h3>
+            <p class="mb-4">Verifique se o estabelecimento possui documentação legal:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Alvará de funcionamento emitido pela prefeitura</li>
+                <li>Licença sanitária emitida pela vigilância sanitária</li>
+                <li>Documentos dentro da validade</li>
+                <li>Documentos afixados em local visível ao público (quando exigido)</li>
+                <li>Atividade descrita nos documentos compatível com a realidade</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se a licença sanitária está vencida ou se o estabelecimento realiza atividades não previstas no alvará, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-11-3')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-11-4" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Manutenção do sistema de exaustão</h3>
+            <p class="mb-4">Verifique se o sistema de exaustão recebe manutenção adequada:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Registros de manutenção preventiva periódica</li>
+                <li>Limpeza regular de coifas, dutos e filtros</li>
+                <li>Sistema funcionando adequadamente (sem fumaça ou odores no ambiente)</li>
+                <li>Filtros limpos e em bom estado</li>
+                <li>Empresa especializada que realiza a manutenção</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se os filtros da coifa estão visivelmente sujos com gordura acumulada ou se não há registro de manutenção nos últimos 6 meses, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-11-4')">Fechar</button>
+        </div>
+    </div>
+
+    <div id="modal-11-5" class="modal">
+        <div class="modal-content">
+            <h3 class="text-xl font-bold mb-4 text-secondary">Responsável técnico</h3>
+            <p class="mb-4">Verifique se o estabelecimento possui responsável técnico adequado:</p>
+            <ul class="list-disc pl-5 mb-4">
+                <li>Documento de responsabilidade técnica (ART, CRQ, etc.)</li>
+                <li>Profissional com formação compatível (nutricionista, engenheiro de alimentos, etc.)</li>
+                <li>Registro profissional ativo no conselho de classe</li>
+                <li>Frequência de visitas técnicas documentada</li>
+                <li>Relatórios de visitas técnicas com recomendações e ações corretivas</li>
+            </ul>
+            <p class="mb-4">Exemplo: Se não há documento formal de responsabilidade técnica ou se o profissional não realiza visitas regulares documentadas, este item não é atendido.</p>
+            <button type="button" class="close-btn" onclick="toggleModal('modal-11-5')">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Adicione aqui todos os outros modais seguindo o mesmo padrão -->
+
+    <script>
+        // Função para alternar a visibilidade do modal
+        function toggleModal(modalId) {
+            var modal = document.getElementById(modalId);
+            if (modal.style.display === "block") {
+                modal.style.display = "none";
+            } else {
+                modal.style.display = "block";
+            }
+        }
+
+        // Fechar modal ao clicar fora do conteúdo
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+
+        // Função para baixar planilha Excel
+        function downloadExcel() {
+            // Dados da auditoria
+            const auditData = [
+                ['RELATÓRIO DE AUDITORIA - FORNECEDOR EXTERNO/CAMPO'],
+                [''],
+                ['Seção', 'Item', 'Descrição', 'Conforme', 'Não Conforme', 'Observações'],
+                
+                // Seção 1
+                ['1. RECEBIMENTO / ÁREA DE ACESSO', '1.1', 'Dimensionamento da edificação e das instalações compatíveis com a operação', '', '', ''],
+                ['', '1.2', 'Estrutura compatível com a operação sem risco', '', '', ''],
+                ['', '1.3', 'Adequação das condições de transporte: conservação e limpeza do veículo; uniformização do entregador, verificação da temperatura e preenchimento em planilha', '', '', ''],
+                ['', '1.4', 'Eliminação de caixas e embalagens dos fornecedores (padaria, hortifrutis e laticínios)', '', '', ''],
+                ['', '1.5', 'Organização geral (apoio para mercadorias, objetos em desuso)', '', '', ''],
+                ['', '1.6', 'Higienização geral do local', '', '', ''],
+                
+                // Seção 2
+                ['2. ARMAZENAMENTO', '', '', '', '', ''],
+                ['Procedimentos de Armazenamento a Seco', '2.1', 'Separação por categorias dos produtos, produtos químicos separados de alimentos e descartáveis', '', '', ''],
+                ['', '2.2', 'Atendimento aos critérios de espaçamento, apoio para mercadorias, PVPS', '', '', ''],
+                ['', '2.3', 'Ausência de produtos vencidos', '', '', ''],
+                ['', '2.4', 'Identificação dos produtos armazenados abertos ou fora da embalagem original', '', '', ''],
+                ['', '2.5', 'Organização geral e Departamentalização', '', '', ''],
+                ['', '2.6', 'Higienização geral da área', '', '', ''],
+                
+                ['Procedimentos de Armazenamento Refrigerado', '2.7', 'Equipamentos em bom estado de conservação', '', '', ''],
+                ['', '2.8', 'Identificação dos produtos armazenados (preenchimento adequado de etiquetas)', '', '', ''],
+                ['', '2.9', 'Controle de rotatividade PVPS e ausência de produtos vencidos', '', '', ''],
+                ['', '2.10', 'Alimentos devidamente protegidos', '', '', ''],
+                ['', '2.11', 'Temperatura adequada dos equipamentos de acordo com os produtos armazenados e registro em planilha', '', '', ''],
+                ['', '2.12', 'Organização geral e Departamentalização (caixas de papelão protegidas)', '', '', ''],
+                ['', '2.13', 'Higienização dos equipamentos', '', '', ''],
+                ['', '2.14', 'Higienização ambiental', '', '', ''],
+                
+                // Seção 3
+                ['3. ÁREA DE PRODUÇÃO', '3.1', 'Fluxo de produção adequado evitando o cruzamento de atividades, acidentes de trabalho e contaminação', '', '', ''],
+                ['', '3.2', 'Ausência de contaminação cruzada e manipulação higiênica', '', '', ''],
+                ['', '3.3', 'Ausência de alimentos expostos a temperatura ambiente: preparados por mais de 01 hora, pré-preparados há mais de 30 minutos', '', '', ''],
+                ['', '3.4', 'Uso adequado de luvas (quando aplicável)', '', '', ''],
+                ['', '3.5', 'Verificação do óleo de fritura (presença de espuma, ponto de fumaça, resíduos de alimentos e temperatura)', '', '', ''],
+                ['', '3.6', 'Monitoramento da temperatura de cocção atingindo no mínimo 74 ºC e registro em planilha', '', '', ''],
+                ['', '3.7', 'Descongelamento sob refrigeração com temperatura inferior a 5 ºC e monitoramento do procedimento', '', '', ''],
+                ['', '3.8', 'Higienização de hortifrutis', '', '', ''],
+                ['', '3.9', 'Higienização ambiental', '', '', ''],
+                ['', '3.10', 'Higienização de utensílios', '', '', ''],
+                ['', '3.11', 'Higienização dos equipamentos', '', '', ''],
+                ['', '3.12', 'Organização em geral', '', '', ''],
+                
+                // Seção 4
+                ['4. ÁREA DE HIGIENIZAÇÃO DE UTENSÍLIOS', '4.1', 'Higienização e armazenamento dos utensílios da forma adequada', '', '', ''],
+                ['', '4.2', 'Utilização de produtos de higienização de origem institucional com registro no órgão competente', '', '', ''],
+                ['', '4.3', 'Organização geral e limpeza', '', '', ''],
+                
+                // Seção 5
+                ['5. HIGIENIZAÇÃO', '5.1', 'Adequação na desinfecção dos utensílios e equipamentos (utilização de borrifadores)', '', '', ''],
+                ['', '5.2', 'Armazenamento dos utensílios de limpeza (vassouras, rodos) em local apropriado e conservação', '', '', ''],
+                ['', '5.3', 'Utilização e estado de conservação dos panos descartáveis e de higiene ambiental', '', '', ''],
+                
+                // Seção 6
+                ['6. DISTRIBUIÇÃO', '6.1', 'Temperatura adequada dos equipamentos de distribuição', '', '', ''],
+                ['', '6.2', 'Temperatura adequada de alimentos frios e quentes', '', '', ''],
+                ['', '6.3', 'Monitoramento da temperatura dos alimentos durante a distribuição e registro em planilhas', '', '', ''],
+                ['', '6.4', 'Procedimento adequado de coleta, identificação e armazenamento das amostras', '', '', ''],
+                ['', '6.5', 'Higienização ambiental', '', '', ''],
+                ['', '6.6', 'Higienização dos utensílios', '', '', ''],
+                ['', '6.7', 'Higienização dos equipamentos', '', '', ''],
+                ['', '6.8', 'Transporte dos alimentos: condições de higiene e controle da periodicidade, evitando contaminação cruzada', '', '', ''],
+                ['', '6.9', 'Organização geral e reabastecimento adequado', '', '', ''],
+                
+                // Seção 7
+                ['7. PESSOAL', '7.1', 'Uniformes e EPIs: se possui e em bom estado de conservação e utilização adequada', '', '', ''],
+                ['', '7.2', 'Hábitos higiênicos adequados em geral, visitantes e estado de saúde do colaborador', '', '', ''],
+                ['', '7.3', 'Capacitação (treinamento) dos colaboradores', '', '', ''],
+                
+                // Seção 8
+                ['8. HIGIENIZAÇÃO DAS MÃOS', '8.1', 'Pia exclusiva ou procedimento alternativo no fluxo da produção', '', '', ''],
+                ['', '8.2', 'Instalações sanitárias com lavatórios e produtos para higiene pessoal (papel higiênico, sabonete inodoro, coletores com tampa, toalhas de papel etc.)', '', '', ''],
+                ['', '8.3', 'Método e frequência de lavagem das mãos', '', '', ''],
+                
+                // Seção 9
+                ['9. CONTROLE DE POTABILIDADE DA ÁGUA', '9.1', 'Reservatório de água: limpeza semestral (certificado)', '', '', ''],
+                ['', '9.2', 'Potabilidade da água atestada semestralmente (laudo)', '', '', ''],
+                
+                // Seção 10
+                ['10. CONTROLE DE PRAGAS', '10.1', 'Certificado de controle de pragas realizado por empresa especializada, inspeções periódicas, armadilhas, ausência de pragas', '', '', ''],
+                
+                // Seção 11
+                ['11. DOCUMENTAÇÃO', '11.1', 'Manual de Boas Práticas e POPs', '', '', ''],
+                ['', '11.2', 'Termômetros aferidos conforme o fabricante', '', '', ''],
+                ['', '11.3', 'Alvará ou licença de funcionamento', '', '', ''],
+                ['', '11.4', 'Manutenção periódica no sistema de exaustão', '', '', ''],
+                ['', '11.5', 'Responsável técnico', '', '', ''],
+                
+                [''],
+                ['RESUMO DA AUDITORIA'],
+                ['Total de itens avaliados:', ''],
+                ['Itens conformes:', ''],
+                ['Itens não conformes:', ''],
+                ['Percentual de conformidade:', ''],
+                [''],
+                ['Data da auditoria:', ''],
+                ['Auditor responsável:', ''],
+                ['Assinatura:', '']
+            ];
+
+            // Criar workbook
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.aoa_to_sheet(auditData);
+
+            // Configurar largura das colunas
+            ws['!cols'] = [
+                {wch: 35}, // Seção
+                {wch: 8},  // Item
+                {wch: 80}, // Descrição
+                {wch: 12}, // Conforme
+                {wch: 15}, // Não Conforme
+                {wch: 30}  // Observações
+            ];
+
+            // Adicionar worksheet ao workbook
+            XLSX.utils.book_append_sheet(wb, ws, "Relatório de Auditoria");
+
+            // Gerar nome do arquivo com data atual
+            const hoje = new Date();
+            const dataFormatada = hoje.toLocaleDateString('pt-BR').replace(/\//g, '-');
+            const nomeArquivo = `Relatorio_Auditoria_${dataFormatada}.xlsx`;
+
+            // Fazer download
+            XLSX.writeFile(wb, nomeArquivo);
+        }
+
+        // Adicionar todos os modais faltantes
+        document.addEventListener('DOMContentLoaded', function() {
+            // Criar modais para itens que ainda não têm
+            for (let i = 1; i <= 11; i++) {
+                let section = i;
+                let maxItems;
+                
+                switch(section) {
+                    case 1: maxItems = 6; break;
+                    case 2: maxItems = 14; break;
+                    case 3: maxItems = 12; break;
+                    case 4: maxItems = 3; break;
+                    case 5: maxItems = 3; break;
+                    case 6: maxItems = 9; break;
+                    case 7: maxItems = 3; break;
+                    case 8: maxItems = 3; break;
+                    case 9: maxItems = 2; break;
+                    case 10: maxItems = 1; break;
+                    case 11: maxItems = 5; break;
+                    default: maxItems = 0;
+                }
+                
+                for (let j = 1; j <= maxItems; j++) {
+                    let modalId = `modal-${section}-${j}`;
+                    if (!document.getElementById(modalId)) {
+                        let modal = document.createElement('div');
+                        modal.id = modalId;
+                        modal.className = 'modal';
+                        modal.innerHTML = `
+                            <div class="modal-content">
+                                <h3 class="text-xl font-bold mb-4 text-secondary">Item ${section}.${j}</h3>
+                                <p class="mb-4">Informações detalhadas sobre este item de verificação.</p>
+                                <button type="button" class="close-btn" onclick="toggleModal('${modalId}')">Fechar</button>
+                            </div>
+                        `;
+                        document.body.appendChild(modal);
+                    }
+                }
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96c6ede1f4af0d0b',t:'MTc1NDczOTEwOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
